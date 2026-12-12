@@ -105,6 +105,6 @@ INSERT INTO users (name, email, password, role) VALUES
 
 INSERT INTO products (category_id, name, description, price, stock, image_url) VALUES 
 (1, 'Nike Air Max 90 - Sneakers', 'Casual sneakers with a visible air cushion sole.', 129.99, 18, '/images/1.jpg'),
-(1, 'Adidas Ultraboost - Running Shoes', 'Lightweight running shoes with a stretchy knit upper.', 149.00, 14, '/images/2.jpg'),
-(2, 'Michael Kors Jet Set - Leather Tote', 'Large leather tote with a zip top and inside pockets.', 248.00, 7, '/images/11.jpg'),
-(2, 'Herschel Little America - Backpack', 'Roomy backpack with a laptop sleeve.', 99.99, 25, '/images/15.jpg');
+(1, 'Adidas Black & White - Sneakers', 'Classic black sneakers with white stripes.', 139.99, 12, '/images/adidas_01.jpg'),
+(1, 'Tommy Hilfiger Sneakers', 'Color: Navy, Knit, Embroidered logo.', 248.00, 7, '/images/2.jpg'),
+(2, 'Tommy Hilfiger Shoulder bag', 'Leather shoulder bag.', 99.99, 25, '/images/20.jpg');
