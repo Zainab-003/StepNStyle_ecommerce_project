@@ -1,7 +1,7 @@
 <%- include('partials/header') %>
 
 <% if (typeof showBanner !== 'undefined' && showBanner === true) { %>
-    <div style="position: relative; background-image: url('/images/adidas_01.jpg'); background-size: cover; background-position: center; padding: 100px 20px; text-align: center; margin-bottom: 40px; border-radius: 10px; overflow: hidden;">
+    <div style="position: relative; background-image: url('/images/adidas_01.jpg'); background-size: cover; background-position: center; padding: 100px 20px; text-align: center; margin-bottom: 20px; border-radius: 10px; overflow: hidden;">
         <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6);"></div>
         <div style="position: relative; z-index: 1;">
             <h1 style="font-size: 52px; margin-bottom: 15px; letter-spacing: 2px; color: white;">Welcome to StepNStyle</h1>
@@ -13,34 +13,54 @@
             </a>
         </div>
     </div>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <a href="/products?category=Shoes" style="display: inline-block; margin: 0 10px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #e0e0e0; color: #333; transition: background 0.3s;">Shop Shoes</a>
+        <a href="/products?category=Bags" style="display: inline-block; margin: 0 10px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #e0e0e0; color: #333; transition: background 0.3s;">Shop Bags</a>
+    </div>
 <% } %>
 
-    <% if (typeof currentCategory !== 'undefined') { %>
-        <div style="text-align: center; margin-bottom: 30px;">
-            
-            <!-- All Products Button -->
+<!-- Filter & Sort section for the /products page -->
+<% if (typeof currentCategory !== 'undefined') { %>
+    <div style="text-align: center; margin-bottom: 30px; display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap;">
+        
+        <!-- Category Buttons -->
+        <div>
             <% if (currentCategory === 'All') { %>
-                <a href="/products" style="display: inline-block; margin: 0 10px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #1a1a1a; color: white;">All</a>
+                <a href="/products" style="display: inline-block; margin: 0 5px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #1a1a1a; color: white;">All</a>
             <% } else { %>
-                <a href="/products" style="display: inline-block; margin: 0 10px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #e0e0e0; color: #333;">All</a>
+                <a href="/products" style="display: inline-block; margin: 0 5px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #e0e0e0; color: #333;">All</a>
             <% } %>
             
-            <!-- Shoes Button -->
             <% if (currentCategory === 'Shoes') { %>
-                <a href="/products?category=Shoes" style="display: inline-block; margin: 0 10px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #1a1a1a; color: white;">Shoes</a>
+                <a href="/products?category=Shoes" style="display: inline-block; margin: 0 5px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #1a1a1a; color: white;">Shoes</a>
             <% } else { %>
-                <a href="/products?category=Shoes" style="display: inline-block; margin: 0 10px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #e0e0e0; color: #333;">Shoes</a>
+                <a href="/products?category=Shoes" style="display: inline-block; margin: 0 5px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #e0e0e0; color: #333;">Shoes</a>
             <% } %>
 
-            <!-- Bags Button -->
             <% if (currentCategory === 'Bags') { %>
-                <a href="/products?category=Bags" style="display: inline-block; margin: 0 10px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #1a1a1a; color: white;">Bags</a>
+                <a href="/products?category=Bags" style="display: inline-block; margin: 0 5px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #1a1a1a; color: white;">Bags</a>
             <% } else { %>
-                <a href="/products?category=Bags" style="display: inline-block; margin: 0 10px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #e0e0e0; color: #333;">Bags</a>
+                <a href="/products?category=Bags" style="display: inline-block; margin: 0 5px; padding: 8px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; background-color: #e0e0e0; color: #333;">Bags</a>
+            <% } %>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <form action="/products" method="GET" style="margin: 0;">
+            <!-- Keep the selected category when sorting -->
+            <% if (currentCategory !== 'All') { %>
+                <input type="hidden" name="category" value="<%= currentCategory %>">
             <% } %>
             
-        </div>
-    <% } %>
+            <select name="sort" onchange="this.form.submit()" style="padding: 8px 15px; border-radius: 20px; border: 1px solid #777; font-weight: bold; cursor: pointer; outline: none; background-color: white;">
+                <option value="default" <%= currentSort === 'default' ? 'selected' : '' %>>Default Sort</option>
+                <option value="price_asc" <%= currentSort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+                <option value="price_desc" <%= currentSort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+            </select>
+        </form>
+        
+    </div>
+<% } %>
 
 <div id="shop" style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
     
@@ -52,15 +72,19 @@
     <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
         <% if (products && products.length > 0) { %>
             <% products.forEach(p => { %>
-                <div style="border: 1px solid #ddd; padding: 15px; width: 250px; border-radius: 8px; background: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center;">
+                <div style="border: 1px solid #ddd; padding: 15px; width: 250px; border-radius: 8px; background: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; text-align: center;">
                     <% 
-                        // Grab only the first image from the comma-separated list
                         const firstImage = p.image_url ? p.image_url.split(',')[0].trim() : '/images/placeholder.jpg'; 
                     %>
                     <img src="<%= firstImage %>" width="100%" height="180px" style="object-fit: cover; border-radius: 5px; margin-bottom: 10px;">
-                    <h3 style="margin: 10px 0;"><%= p.name %></h3>
-                    <p style="color: #28a745; font-size: 18px; font-weight: bold;">$<%= p.price %></p>
-                    <a href="/product/<%= p.id %>" style="display: block; background: #1a1a1a; color: white; padding: 10px; text-decoration: none; border-radius: 5px; transition: background 0.3s;">View Details</a>
+                    <h3 style="margin: 10px 0; font-size: 18px;"><%= p.name %></h3>
+                    
+                    <p style="color: #777; font-size: 13px; margin-bottom: 10px; flex-grow: 1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                        <%= p.description %>
+                    </p>
+                    
+                    <p style="color: #28a745; font-size: 20px; font-weight: bold; margin-bottom: 15px;">$<%= p.price %></p>
+                    <a href="/product/<%= p.id %>" style="display: block; background: #1a1a1a; color: white; padding: 10px; text-decoration: none; border-radius: 5px; transition: background 0.3s; margin-top: auto;">View Details</a>
                 </div>
             <% }) %>
         <% } else { %>
@@ -68,13 +92,13 @@
         <% } %>
     </div>
 </div>
-    <% if (typeof showBanner !== 'undefined' && showBanner === true) { %>
-        <div style="text-align: center; margin-top: 40px;">
-            <a href="/products" style="display: inline-block; padding: 12px 30px; background: #1a1a1a; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
-                View All Products
-            </a>
-        </div>
-    <% } %>
 
+<% if (typeof showBanner !== 'undefined' && showBanner === true) { %>
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="/products" style="display: inline-block; padding: 12px 30px; background: #1a1a1a; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            View All Products
+        </a>
+    </div>
+<% } %>
 
 <%- include('partials/footer') %>

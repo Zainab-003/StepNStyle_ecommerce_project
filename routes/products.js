@@ -21,9 +21,12 @@ router.get('/', async (req, res) => {
 router.get('/products', async (req, res) => {
     try {
         const categoryFilter = req.query.category;
+        const sortFilter = req.query.sort; 
+        
         let query = 'SELECT * FROM products';
         let queryParams = [];
 
+        // Apply Category Filter
         if (categoryFilter) {
             query = `
                 SELECT p.* 
@@ -34,13 +37,23 @@ router.get('/products', async (req, res) => {
             queryParams.push(categoryFilter);
         }
 
+        // Apply Sorting
+        if (sortFilter === 'price_asc') {
+            query += ' ORDER BY price ASC';
+        } else if (sortFilter === 'price_desc') {
+            query += ' ORDER BY price DESC';
+        } else {
+            query += ' ORDER BY id DESC'; 
+        }
+
         const [products] = await db.query(query, queryParams);
         
         res.render('home', { 
             title: categoryFilter ? `${categoryFilter}` : 'All Products', 
             products: products, 
             showBanner: false,
-            currentCategory: categoryFilter || 'All'
+            currentCategory: categoryFilter || 'All',
+            currentSort: sortFilter || 'default' 
         }); 
     } catch (err) {
         console.error(err);
@@ -57,7 +70,6 @@ router.get('/product/:id', async (req, res) => {
             return res.send('Product not found');
         }
 
-        // Fetch the reviews for this product
         const [reviews] = await db.query(`
             SELECT r.*, u.name as reviewer_name 
             FROM reviews r 
@@ -77,6 +89,7 @@ router.get('/product/:id', async (req, res) => {
     }
 });
 
+// 4. SEARCH ROUTE
 router.get('/search', async (req, res) => {
     try {
         let searchQuery = req.query.q || '';
