@@ -63,7 +63,7 @@ ecommerce-project/
 ## Database
 
 Eight tables linked by foreign keys: `users`, `categories`, `products`, `reviews`, `cart_items`, `coupons`, `orders`, `order_items`.
-ER diagram: `docs/ER-diagram.png`
+ER diagram: `docs/ER_Diagram.png`
 
 ## Setup
 
@@ -74,7 +74,7 @@ ER diagram: `docs/ER-diagram.png`
 ### 1. Clone and install
 ```bash
 git clone https://github.com/Zainab-003/StepNStyle_ecommerce_project
-cd ecommerce-project
+cd StepNStyle_ecommerce_project
 npm install
 ```
 
@@ -133,10 +133,3 @@ To test as a customer, register at `/register`.
 
 - Password reset is simulated: the link appears on screen instead of being emailed.
 - Payment is a simulation only.
-
-## Deliverables
-
-- Source code: this repository
-- Database schema: `database/schema.sql`
-- ER diagram: `docs/ER-diagram.png`
-- Project report (PDF) and demo video: add links here
