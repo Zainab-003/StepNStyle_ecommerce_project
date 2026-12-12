@@ -30,7 +30,10 @@
                 <% items.forEach(item => { %>
                     <div class="receipt-item" style="flex-direction: column; align-items: stretch;">
                         <div style="display: flex; align-items: center; gap: 15px;">
-                            <img src="<%= item.image_url %>" alt="<%= item.name %>">
+                            <% 
+                                const receiptImage = item.image_url ? item.image_url.split(',')[0].trim() : '/images/placeholder.jpg'; 
+                            %>
+                            <img src="<%= receiptImage %>" alt="<%= item.name %>">
                             <div class="receipt-item-info">
                                 <h4><%= item.name %></h4>
                                 <p>Qty: <%= item.quantity %></p>
@@ -43,7 +46,7 @@
                         <!-- REVIEW SECTION FOR THIS ITEM -->
                         <div style="margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 5px; border: 1px dashed #ccc;">
                             <% if (item.has_reviewed) { %>
-                                <p style="color: green; margin: 0; font-weight: bold;">Item reviewed.</p>
+                                <p style="color: green; margin: 0; font-weight: bold;">✔ You have already reviewed this item.</p>
                             <% } else { %>
                                 <p style="margin: 0 0 10px 0; font-weight: bold; font-size: 14px;">Leave a Review:</p>
                                 <form action="/orders/<%= order.id %>/review/<%= item.product_id %>" method="POST" style="display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap;">

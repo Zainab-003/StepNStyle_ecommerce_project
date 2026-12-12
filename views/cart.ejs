@@ -27,7 +27,11 @@
                     <div class="cart-item">
                         <!-- Product Info -->
                         <div class="item-info">
-                            <img src="<%= item.image_url %>" alt="<%= item.name %>">
+                            <% 
+                                // Grab only the first image from the comma-separated string
+                                const cartImg = item.image_url ? item.image_url.split(',')[0].trim() : '/images/placeholder.jpg'; 
+                            %>
+                            <img src="<%= cartImg %>" alt="<%= item.name %>">
                             <div>
                                 <h3><%= item.name %></h3>
                             </div>
