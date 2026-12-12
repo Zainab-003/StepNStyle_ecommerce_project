@@ -430,7 +430,7 @@ nav a:hover {
 .back-link:hover { text-decoration: underline; }
 
 .cart-summary {
-    flex: 1; background: white; border-radius: 10px; padding: 30px;
+    flex: 1; background: white; border-radius: 10px; padding: 40px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eee;
 }
 .cart-summary h2 { font-size: 22px; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #1a1a1a; padding-bottom: 10px; }
